@@ -8,6 +8,7 @@
     perl-lib/OESS/MANIFEST
     perl-lib/OESS/lib/OESS/Database.pm
     perl-lib/OESS/perl-OESS.spec
+    perl-lib/OESS/share/nddi.sql
     ```
 3. Create a database upgrade script named `perl-lib/OESS/share/upgrade/oess-<pre-version>-<version>`. Use an existing upgrade script to more quickly complete this process.
 4. Create a pull request, verify all tests pass, and then receive merge approval from the project manager.
