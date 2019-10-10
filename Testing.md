@@ -11,6 +11,8 @@ pc1|513|65513|10.51.3.2/31|na|10.51.3.3/31
 
 #### Quagga
 ```
+bgp multiple-instance
+
 router bgp 65511
  bgp router-id 10.51.1.2
  neighbor 10.51.1.3 remote-as na
@@ -34,6 +36,8 @@ pc2|523|65523|10.52.3.2/31|na|10.52.3.3/31
 
 #### Quagga
 ```
+bgp multiple-instance
+
 router bgp 65521
  bgp router-id 10.52.1.2
  neighbor 10.52.1.3 remote-as na
