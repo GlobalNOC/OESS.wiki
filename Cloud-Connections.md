@@ -1,4 +1,4 @@
-## Azure
+## Azure ExpressRoute
 1. User creates a CrossConnection via the Azure Portal
 2. The User then uses the OESS UI to add an Endpoint to their connection by selecting the appropriate Azure Entity and providing the CrossConnection ServiceKey, ASN, and VLAN.
 3. Once submitted the OESS performs the following on the backend.
