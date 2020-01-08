@@ -4,7 +4,7 @@
 3. Once submitted the OESS performs the following on the backend.
     1. Using the interface's `interconnect_id` (Azure's physical port identifier) OESS looks up the cloud configuration's `subscription_id` and `resource_group`.
         1. This allows us to generate the required URLs for the Azure web API.
-        2. This also allows us the lookup Azures sibling interface. **Both must be configured.**
+        2. This also allows us the lookup Azures sibling interface. **To use both primary and secondary connections the Azure entity must be added twice.**
     2. OESS selects two `/30` prefixes for both the primary and secondary interfaces.
         1. OESS will use `192.168.100.248/30` for the primary interface.
             1. The first address `192.168.100.248/30` is the network address
