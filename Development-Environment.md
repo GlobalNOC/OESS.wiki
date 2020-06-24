@@ -3,7 +3,7 @@
 ### Schema Changes
 If you've made changes to the database schema you'll want to make sure the test databases are updated to reflect the change. To do this first ensure `oess_test` is not in mysql, then reload the database into mysql. We do this to ensure that all database fields are updated properly.
 
-**Before continuing:** There are two test databases, `t/conf/oess_known_state.sql` and `t/conf/mpls/discovery.sql`. Be sure to update both whenever making schema changes.
+> **Before continuing:** There are two test databases, `t/conf/oess_known_state.sql` and `t/conf/mpls/discovery.sql`. Be sure to update both whenever making schema changes.
 
 ```
 mysql> drop database oess_test;
