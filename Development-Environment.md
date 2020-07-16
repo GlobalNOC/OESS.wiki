@@ -1,6 +1,14 @@
 ## Working with your Database
 
 ### Schema Changes
+
+#### Database Schema
+Any time the database is updated be sure to edit `perl-lib/OESS/share/nddi.sql`. This is the base database schema and is used for every installation.
+
+#### Database Upgrade Script
+_TODO_
+
+#### Test Databases
 If you've made changes to the database schema you'll want to make sure the test databases are updated to reflect the change. To do this first ensure `oess_test` is not in mysql, then reload the database into mysql. We do this to ensure that all database fields are updated properly.
 
 > **Before continuing:** There are two test databases, `t/conf/oess_known_state.sql` and `t/conf/mpls/discovery.sql`. Be sure to update both whenever making schema changes.
