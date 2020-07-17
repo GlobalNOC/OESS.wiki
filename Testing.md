@@ -1,3 +1,6 @@
+## Manual Testing
+Manual tests should be run prior to each release and include execution of the database upgrade script. For a list of all manual tests to perform see [here](https://docs.google.com/spreadsheets/d/1zF7V1EYOJr4KsgT0_pwAnzkw0MzFgT44VZ0UVz2RHMI/edit?usp=sharing).
+
 ## Test Endpoints Configuration
 A minimum of two servers are required for full network testing.
 
