@@ -1,6 +1,7 @@
 1. To release a new version of OESS, create a new branch named `<version>-release` where version is something like `2.0.6`; Ask around if you're not sure which version number to use.
 0. Next, update the following files to use the new version number.
     ```
+    oess.spec
     app/Makefile
     app/oess-core.spec
     frontend/Makefile
