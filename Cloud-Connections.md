@@ -27,3 +27,38 @@
     3. OESS configures its network interfaces.
 3. After the connection is configured, it appears in the Connections pane in the AWS Direct Connect console. Select the hosted connection and choose View details. Then select the confirmation check box and choose Accept connection.
 4. Once the user creates a Virtual Interface to use on its Hosted Connection, it may configure the Hosted Connection's Endpoint to enabling peering between AWS and OESS.
+
+## Cloud Interface MTUs
+Each cloud service has slightly different MTU settings and may even differ between connection types. Some cloud providers do not support jumbo frames which means we need to disable jumbo frame selection on some endpoints. Below is a list of attributes that describe these cases by interface type.
+
+```yaml
+type:     normal
+default:  jumbo
+disabled: false
+jumbo:    9000
+standard: 1500
+
+type:     gcp
+default:  standard
+disabled: true
+jumbo:    null
+standard: 1440
+
+type:     azure
+default:  standard
+disabled: true
+jumbo:    null
+standard: 1500
+
+type:     aws-private
+default:  jumbo
+disabled: false
+jumbo:    9001
+standard: 1500
+
+type:     aws-transit
+default:  jumbo
+disabled: false
+jumbo:    8500
+standard: 1500
+```
