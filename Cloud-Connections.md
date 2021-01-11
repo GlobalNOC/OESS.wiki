@@ -19,6 +19,10 @@
     3. OESS then makes the required calls the Azure web API.
     4. OESS configures its network interfaces.
 
+### Interface Selection
+
+Interfaces are not selectable by user. If zero Azure interfaces are in use, the interface associated with the primary connection is selected. If one Azure interface is in use, the interface associated with the secondary connection is selected.
+
 ## AWS Hosted Connection
 1. User uses the OESS UI to add a Hosted Connection to their Connection by selecting the appropriate AWS Entity and providing their customer id and VLAN.
 2. Once submitted OESS performs the following on the backend
@@ -27,6 +31,10 @@
     3. OESS configures its network interfaces.
 3. After the connection is configured, it appears in the Connections pane in the AWS Direct Connect console. Select the hosted connection and choose View details. Then select the confirmation check box and choose Accept connection.
 4. Once the user creates a Virtual Interface to use on its Hosted Connection, it may configure the Hosted Connection's Endpoint to enabling peering between AWS and OESS.
+
+### Interface Selection
+
+Interfaces are not selectable by user. Interfaces are selected in-order. If selected bandwidth is greater than available bandwidth the next interface is used. Interface selection isn't possible if the selected bandwidth is greater than available bandwidth on all interfaces.
 
 ## Cloud Interface MTUs
 Each cloud service has slightly different MTU settings and may even differ between connection types. Some cloud providers do not support jumbo frames which means we need to disable jumbo frame selection on some endpoints. Below is a list of attributes that describe these cases by interface type.
