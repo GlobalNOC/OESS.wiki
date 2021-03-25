@@ -79,7 +79,7 @@ type:      normal
 bandwidth: unlimited
 
 type:      gcp
-bandwidth: 1x
+bandwidth: 1x interface speed
 
 type:      azure
 bandwidth: 4x interface speed
