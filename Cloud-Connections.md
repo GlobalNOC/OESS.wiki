@@ -70,3 +70,23 @@ disabled: false
 jumbo:    8500
 standard: 1500
 ```
+
+## Cloud Interface Provisionable Bandwidth
+Each cloud service has slightly different Bandwidth requirements and may even differ between connection types. Below is a list of attributes that describe these cases by interface type.
+
+```yaml
+type:      normal
+bandwidth: unlimited
+
+type:      gcp
+bandwidth: unlimited
+
+type:      azure
+bandwidth: 4x interface speed
+
+type:      aws-private
+bandwidth: 1x interface speed
+
+type:      aws-transit
+bandwidth: 1x interface speed
+```
