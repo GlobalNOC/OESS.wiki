@@ -37,36 +37,31 @@ Interfaces are not selectable by user. If zero Azure interfaces are in use, the 
 Interfaces are not selectable by user. Interfaces are selected in-order. If selected bandwidth is greater than available bandwidth the next interface is used. Interface selection isn't possible if the selected bandwidth is greater than available bandwidth on all interfaces.
 
 ## Cloud Interface MTUs
-Each cloud service has slightly different MTU settings and may even differ between connection types. Some cloud providers do not support jumbo frames which means we need to disable jumbo frame selection on some endpoints. Below is a list of attributes that describe these cases by interface type.
+Each cloud service has slightly different MTU settings and may even differ between connection types. Some cloud providers do not support jumbo frames; Jumbo frame selection must be disabled on these interfaces. Below is a list of attributes that describe these cases by interface type. Jumbo frames are disabled where `jumbo==null`.
 
 ```yaml
 type:     normal
 default:  jumbo
-disabled: false
 jumbo:    9000
 standard: 1500
 
 type:     gcp
 default:  standard
-disabled: true
 jumbo:    null
 standard: 1440
 
 type:     azure
 default:  standard
-disabled: true
 jumbo:    null
 standard: 1500
 
 type:     aws-private
 default:  jumbo
-disabled: false
 jumbo:    9001
 standard: 1500
 
 type:     aws-transit
 default:  jumbo
-disabled: false
 jumbo:    8500
 standard: 1500
 ```
