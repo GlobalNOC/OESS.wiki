@@ -32,6 +32,25 @@ Interfaces are not selectable by user. If zero Azure interfaces are in use, the 
 3. After the connection is configured, it appears in the Connections pane in the AWS Direct Connect console. Select the hosted connection and choose View details. Then select the confirmation check box and choose Accept connection.
 4. Once the user creates a Virtual Interface to use on its Hosted Connection, it may configure the Hosted Connection's Endpoint to enabling peering between AWS and OESS.
 
+### Configuration
+To configure a hosted connection interconnect you'll need 5 pieces of information:
+- AWS credentials
+- InterconnectId found in the AWS portal under Direct Connect > Interconnects
+- Region found in the AWS portal under Direct Connect > Interconnects
+- InterfaceId of the port where interconnect is physically connected
+
+First associate your AWS credentials with the new interconnect in `/etc/oess/database.xml`.
+```xml
+<cloud>
+  <connection region="us-east-1" interconnect_type="aws-hosted-connection" interconnect_id="dxcon-abcd1234" access_key="..." secret_key="..." workgroup="AWS" />
+</cloud>
+```
+
+Second set the interconnect_type and interconnect_id on the port where interconnect is physically connected in the OESS database.
+```sql
+UPDATE interface SET cloud_interconnect_type="aws-hosted-connection", cloud_interconnect_id="dxcon-abcd1234" where interface_id=1234;
+```
+
 ### Interface Selection
 
 Interfaces are not selectable by user. Interfaces are selected in-order. If selected bandwidth is greater than available bandwidth the next interface is used. Interface selection isn't possible if the selected bandwidth is greater than available bandwidth on all interfaces.
