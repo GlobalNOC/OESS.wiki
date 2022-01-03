@@ -8,10 +8,14 @@ Any time the database is updated be sure to edit `perl-lib/OESS/share/nddi.sql`.
 #### Database Upgrade Script
 _TODO_
 
-#### Test Databases
-If you've made changes to the database schema you'll want to make sure the test databases are updated to reflect the change. To do this first ensure `oess_test` is not in mysql, then reload the database into mysql. We do this to ensure that all database fields are updated properly.
+Create an upgrade script in `perl-lib/OESS/share/upgrade` if one does not already exist.
 
-> **Before continuing:** There are two test databases, `t/conf/oess_known_state.sql` and `t/conf/mpls/discovery.sql`. Be sure to update both whenever making schema changes.
+#### Test Databases
+If you've made changes to the database schema you'll want to make sure the test databases are updated to reflect the change. To do this first ensure the `oess` and `oess_test` databases are not in mysql, then load the database you want to update into mysql. We do this to ensure that all database fields are updated properly.
+
+> **Before continuing:** There are two unit test databases, `t/conf/oess_known_state.sql` and `t/conf/mpls/discovery.sql`; These use the `oess_test` database. There is one integration test database, `t/conf/integration.sql`; This uses the `oess` database. Be sure to update all three databases whenever making schema changes.
+
+1. Remove the existing database to create a clean slate.
 
 ```
 mysql> drop database oess_test;
@@ -19,7 +23,7 @@ mysql> exit;
 $ mysql -u root -p < t/conf/oess_known_state.sql
 ```
 
-Next make your changes to the database schema.
+2. Next make your changes to the database schema.
 
 ```
 $ mysql -u root -p oess_test
@@ -27,7 +31,7 @@ mysql> alter table node modify column maintenance_id int(11) NOT NULL;
 mysql> quit;
 ```
 
-After you've made your changes use mysql dump to save the modified database.
+3. After you've made your changes use mysqldump to save the modified database.
 
 ```
 $ mysqldump -u root -p --databases oess_test > t/conf/oess_known_state.sql
