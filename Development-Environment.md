@@ -32,7 +32,7 @@ Sometimes it's useful to open another terminal into your OESS Container. To do t
 docker container ls
 ```
 
-Copy the Container ID and then run:
+Next, copy the Container ID and then run:
 ```
 docker exec -it <container-id> /bin/bash
 ```
