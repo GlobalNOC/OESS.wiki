@@ -1,3 +1,26 @@
+## Using Docker
+Traditionally, development environments have been setup directly on the user's machine using a combination of RPMs, bash scripts, and symlinks. Today we instead recommend using Docker to more quickly setup these environments.
+
+1. To get started, first clone the OESS git repository to your Docker host.
+0. Navigate to the root directory of the OESS software project.
+0. Copy `.env.example` to `.env` and populate the relevant fields.
+0. Build the base Docker image:
+   ```
+   make container
+   ```
+0. Start the development environment:
+   ```
+   make dev
+   ```
+0. At this point you should be dropped into a live container. To load the base database and start OESS run:
+   ```
+   /entrypoint.sh
+   ```
+0. After starting OESS view system logs using:
+   ```
+   tail -f /var/log/oess.log
+   ```
+
 ## Working with your Database
 
 ### Schema Changes
