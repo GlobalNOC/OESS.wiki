@@ -27,12 +27,12 @@ Traditionally, development environments have been setup directly on the user's m
    ```
 
 ### Start Another Terminal Session to the Development Container
-Sometimes it's useful to open another terminal into your OESS Container. To do this first identify id ID of your OESS Container using:
+Sometimes it's useful to open another terminal into your OESS Container. To do this first identify and copy the ID of your OESS Container using:
 ```
 docker container ls
 ```
 
-Next, copy the Container ID and then run:
+Next, use the Container ID from the previous step and then run:
 ```
 docker exec -it <container-id> /bin/bash
 ```
