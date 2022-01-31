@@ -3,7 +3,11 @@ Traditionally, development environments have been setup directly on the user's m
 
 1. To get started, first clone the OESS git repository to your Docker host.
 0. Navigate to the root directory of the OESS software project.
-0. Copy `.env.example` to `.env` and populate the relevant fields.
+0. Copy `.env.example` to `.env` and populate the relevant fields:
+   ```
+   cp .env.example .env
+   vi .env
+   ```
 0. Build the base Docker image:
    ```
    make container
