@@ -55,6 +55,23 @@ UPDATE interface SET cloud_interconnect_type="aws-hosted-connection", cloud_inte
 
 Interfaces are not selectable by user. Interfaces are selected in-order. If selected bandwidth is greater than available bandwidth the next interface is used. Interface selection isn't possible if the selected bandwidth is greater than available bandwidth on all interfaces.
 
+## GCP Partner Interconnect
+
+1. Create a Partner Interconnect via the GCP console. You will be provided with either one or two Pairing Keys based on the options you select. Select two Pairing Keys if a redundant connection is desired.
+2. The User then uses the OESS UI to add an Endpoint to their connection by selecting the desired GCP Region and providing a Pairing Key and VLAN. The user must select the Interface associated with the availability zone indicated in the Pairing Key.
+3. Once submitted the OESS provisions the Interconnect Attachment. (add more details here)
+
+### Pairing Key Details
+An example pairing key: `00000000-0000-0000-0000-000000000000/us-east4/1`
+
+* The GCP Region in this example is `us-east4`.
+* The Availability Zone is `1` or `zone1`.
+
+A region has multiple availability zones.
+
+### Interface Selection
+Interface selection is manually performed, however the user must select the Interface associated with the availability zone indicated in the Pairing Key.
+
 ## Cloud Interface MTUs
 Each cloud service has slightly different MTU settings and may even differ between connection types. Some cloud providers do not support jumbo frames; Jumbo frame selection must be disabled on these interfaces. Below is a list of attributes that describe these cases by interface type. Jumbo frames are disabled where `jumbo==null`.
 
