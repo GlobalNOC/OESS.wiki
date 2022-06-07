@@ -97,6 +97,10 @@ $ mysql -u root -p < database-backup.sql
 A soft-reset removes all provisioned Connections and interface ownerships are removed. Run the following sql commands after selecting the oess database to perform a soft-reset.
 
 ```
+delete from acl_history;
+delete from vrf_history;
+delete from history;
+
 delete from link_path_membership;
 delete from path_instantiation_vlan_ids;
 delete from path_instantiation;
