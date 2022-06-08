@@ -72,6 +72,15 @@ A region has multiple availability zones.
 ### Interface Selection
 Interface selection is manually performed, however the user must select the Interface associated with the availability zone indicated in the Pairing Key.
 
+## Oracle FastConnect
+
+1. Create a FastConnect VirtualCircuit via the Oracle console. Once created copy the VirtualCircuit OCID.
+2. Use the OESS UI to add an Endpoint to their connection by selecting the desired Oracle Region, providing the VirtualCircuit's OCID, and choosing a VLAN. Add up to two Endpoints per-VirtualCircuit.
+3. Once submitted the OESS provisions the VirtualCircuit.
+
+### Interface Selection
+Interface selection is manually performed. A VirtualCircuit OCID may only be used once per-port.
+
 ## Cloud Interface MTUs
 Each cloud service has slightly different MTU settings and may even differ between connection types. Some cloud providers do not support jumbo frames; Jumbo frame selection must be disabled on these interfaces. Below is a list of attributes that describe these cases by interface type. Jumbo frames are disabled where `jumbo==null`.
 
@@ -100,6 +109,11 @@ type:     aws-transit
 default:  jumbo
 jumbo:    8500
 standard: 1500
+
+type:     oracle
+default:  jumbo
+jumbo:    9000
+standard: 1500
 ```
 
 ## Cloud Interface Provisionable Bandwidth
@@ -119,5 +133,8 @@ type:      aws-private
 bandwidth: 1x interface speed
 
 type:      aws-transit
+bandwidth: 1x interface speed
+
+type:      oracle
 bandwidth: 1x interface speed
 ```
